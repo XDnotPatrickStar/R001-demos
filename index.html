@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>R001 Overcooked 动手试跑沙盘 · 实验交互回放目录</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 36px 22px 56px; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  .grid { display: grid; gap: 16px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px; transition: 0.16s;
+  }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .b1 { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+  .b2 { background: rgba(245,158,11,0.18); color: #fcd34d; }
+  .b3 { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .metrics { font-size: 12px; color: #cbd5e1; background: #141f33; border: 1px solid #2b3a50; border-radius: 8px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Overcooked 多智能体协作 · 沙盘实验回放目录</h1>
+  <div class="sub">R001 前期动手试跑记录（面向伙伴能力变化的群体协作决策方法研究）。以下 3 个页面均为本地 <code>overcooked-ai 1.1.0</code> 真实运行轨迹的纯前端交互回放，支持播放/暂停、倍速与逐帧拖动。</div>
+
+  <div class="grid">
+    <a class="card" href="./exp01_maps.html">
+      <span class="badge b1">Exp 01 · 环境与地图摸底</span>
+      <div class="title">1. 官方原版 7 张大地图总览与高清重绘对比</div>
+      <div class="desc">从最大 14×9 走廊图到 5×4 对照小图，对比高清矢量视图与官方原版 15px 像素贴图，直观暴露内置 GreedyHumanModel 在窄道易顶牛、不会传菜的问题。</div>
+      <div class="metrics">地图范围：corridor (14×9) / small_corridor (13×5) / scenario3 (10×6) / asymmetric_advantages (9×5) / counter_circuit_o_1order (8×5) / large_room (7×7) / cramped_room (5×4)</div>
+    </a>
+
+    <a class="card" href="./exp02_routeA.html">
+      <span class="badge b2">Exp 02 · 路线 A（规则接力基线）</span>
+      <div class="title">2. 聪明接力基线 vs 中途物理能力打折（counter_circuit_o_1order）</div>
+      <div class="desc">固定分工（蓝帽下区放中岛，绿帽上区煮汤上菜），第 150 步无通知注入绿帽腿伤（4×变慢）或手伤（不能拿盘子），展示高分工策略在单点失能下的死等锁死。</div>
+      <div class="metrics">300 步实测：原版脚本 0 分 ｜ 接力正常 160 分 (80→80) ｜ 中途腿伤 100 分 (80→20, -75%) ｜ 不能拿盘子 80 分 (80→0, 彻底锁死)</div>
+    </a>
+
+    <a class="card" href="./exp03_routeB.html">
+      <span class="badge b3">Exp 03 · 路线 B（纯 PyTorch IPPO）</span>
+      <div class="title">3. 从零训练的 PPO 神经网络厨师 vs 中途物理能力打折（counter_circuit_o_1order）</div>
+      <div class="desc">纯 CPU 48 万步 Parameter-Shared IPPO 自学对称环流策略；展示无通知物理退化如何导致绿帽成为工位路障、将蓝帽推入分布外状态。</div>
+      <div class="metrics">300 步确定性评估：RL 正常 100 分 (40→60) ｜ 腿伤 / 不能拿盘子 / 不能拿洋葱均跌至 60 分 (40→20, 下半场均 -67%)</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
